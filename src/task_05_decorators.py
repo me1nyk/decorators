@@ -9,7 +9,12 @@ def double_result(func):
         >>> add(2, 3)
         10
     """
-    raise NotImplementedError
+
+    def wrapper(*args, **kwargs):
+        res = func(*args, **kwargs)
+        return 2 * res
+
+    return wrapper
 
 
 def repeat(times: int):
@@ -35,4 +40,11 @@ def repeat(times: int):
         >>> greet("Ada")
         ['Hello, Ada!', 'Hello, Ada!']
     """
-    raise NotImplementedError
+
+    def decorator(fn):
+        def wrapper(*args, **kwargs):
+            return [fn(*args, **kwargs) for _ in range(times)]
+
+        return wrapper
+
+    return decorator

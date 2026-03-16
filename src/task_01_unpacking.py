@@ -17,4 +17,5 @@ def split_first_last(values: list[int]) -> tuple[int, list[int], int]:
         >>> split_first_last([1, 2])
         (1, [], 2)
     """
-    raise NotImplementedError
+    value_first, *value_middle, value_last = values
+    return value_first, value_middle, value_last
