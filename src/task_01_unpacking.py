@@ -1,4 +1,6 @@
 def split_first_last(values: list[int]) -> tuple[int, list[int], int]:
+    a, *b, c = values
+    return a, b, c
     """
     Unpack `values` into its first element, middle elements, and last element.
 

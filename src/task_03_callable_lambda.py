@@ -1,4 +1,6 @@
 def transform_and_filter(values: list[int], transform, predicate) -> list[int]:
+    list1 = [transform(x) for x in values if predicate(transform(x))]
+    return list1
     """
     Apply `transform` to every element in `values`, then keep only the elements
     for which `predicate` returns True.

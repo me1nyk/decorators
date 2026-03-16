@@ -1,4 +1,12 @@
 def double_result(func):
+    def inside(*args):
+        result = func(*args)
+        return result * 2
+    return inside
+
+@double_result
+def add(a, b):
+    return a + b
     """
     Decorator that multiplies the return value of `func` by 2.
 
@@ -13,6 +21,17 @@ def double_result(func):
 
 
 def repeat(times: int):
+    def decorator(func):
+        def inside(*args, **kwargs):
+            list = []
+            for i in range(times):
+                list.append(func(*args, **kwargs))
+            return list
+        return inside
+    return decorator
+@repeat(3)
+def say_hi():
+    return "hi"
     """
     Decorator factory that calls the decorated function `times` times and
     returns a list of all results.
