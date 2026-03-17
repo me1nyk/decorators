@@ -23,4 +23,12 @@ def make_counter(start: int = 0):
         >>> counter2()
         'ID-11'
     """
-    raise NotImplementedError
+    count = start
+
+    def counter():
+        nonlocal count
+        count += 1
+
+        return f"{DEFAULT_PREFIX}-{count}"
+
+    return counter
