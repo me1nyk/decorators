@@ -10,8 +10,11 @@ def sum_only_ints(*args) -> int:
         >>> sum_only_ints(1, "a", 2, 3.5, True, 4)
         7
     """
-    raise NotImplementedError
-
+    sum_MY = 0
+    for x in args:
+        if type(x) == int:
+            sum_MY = sum_MY + x
+    return sum_MY
 
 def build_user_profile(**kwargs) -> dict:
     """
@@ -21,4 +24,14 @@ def build_user_profile(**kwargs) -> dict:
         >>> build_user_profile(name="Anna", age=20, city=None)
         {'name': 'Anna', 'age': 20}
     """
-    raise NotImplementedError
+    my_dict = {}
+
+    for key, value in kwargs.items():
+        if value != None:
+            my_dict[key] = value
+        else:
+            continue
+
+    return my_dict
+
+print(build_user_profile(name="Anna", age=20, city=None))
