@@ -15,4 +15,6 @@ def transform_and_filter(values: list[int], transform, predicate) -> list[int]:
         >>> transform_and_filter([1, 2, 3, 4], lambda x: x * 2, lambda x: x > 4)
         [6, 8]
     """
-    raise NotImplementedError
+    new_filtered = list(filter(predicate, list(map(transform, values))))
+
+    return new_filtered
