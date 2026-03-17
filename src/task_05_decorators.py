@@ -1,4 +1,5 @@
 def double_result(func):
+
     """
     Decorator that multiplies the return value of `func` by 2.
 
@@ -9,7 +10,9 @@ def double_result(func):
         >>> add(2, 3)
         10
     """
-    raise NotImplementedError
+    def inner(*args):
+        return func(*args) * 2
+    return inner
 
 
 def repeat(times: int):
@@ -35,4 +38,8 @@ def repeat(times: int):
         >>> greet("Ada")
         ['Hello, Ada!', 'Hello, Ada!']
     """
-    raise NotImplementedError
+    def func_(func):
+        def inner(*args, **kwargs):
+            return [func(*args) for _ in range(times)]
+        return inner
+    return func_
