@@ -1,4 +1,5 @@
 def sum_only_ints(*args) -> int:
+    return sum(x for x in args if type(x) == int)
     """
     Return the sum of all positional arguments that are exactly of type `int`.
 
@@ -14,6 +15,7 @@ def sum_only_ints(*args) -> int:
 
 
 def build_user_profile(**kwargs) -> dict:
+    return {key1 : values1 for key1, values1 in kwargs.items() if values1 is not None}
     """
     Return a new dictionary containing only the keys whose value is not None.
 

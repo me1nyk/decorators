@@ -2,6 +2,12 @@ DEFAULT_PREFIX = "ID"
 
 
 def make_counter(start: int = 0):
+    count = start
+    def counter():
+        nonlocal count
+        count += 1
+        return f"{DEFAULT_PREFIX}-{count}"
+    return counter
     """
     Return a closure `counter()` that generates sequential ID strings.
 
